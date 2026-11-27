@@ -1,129 +1,74 @@
-🩺 Diabetes Prediction using Python
+# Diabetes Prediction Using Python
 
-This project focuses on Predictive Analysis for Diabetes Prediction using the Pima Indians Diabetes Dataset. The goal is to analyze healthcare data and build machine learning models that can classify whether a patient is diabetic or non-diabetic based on medical attributes.
+A supervised machine-learning exercise using the Pima Indians Diabetes dataset. The project prepares tabular medical attributes, trains four classification models, compares their test-set metrics, and visualizes selected feature distributions.
 
-📌 Project Overview
+> **Educational use only:** This project is not a medical device, diagnostic tool, or substitute for assessment by a qualified healthcare professional. Predictions must not be used to diagnose or treat anyone.
 
-Diabetes is a chronic disease that requires early detection to prevent serious health complications. This project applies data preprocessing, exploratory data analysis (EDA), and machine learning classification techniques to predict diabetes and support data-driven healthcare decisions.
+## Problem and objective
 
-🎯 Objectives
+Explore whether the dataset's recorded attributes can be used to classify the dataset's binary `Outcome` label. The work focuses on preprocessing, model comparison, and communicating evaluation results.
 
-Analyze healthcare data related to diabetes
+## Workflow
 
-Perform data preprocessing to handle missing and invalid values
+1. Load the CSV dataset.
+2. Replace zero values in selected medical measurement columns with missing values.
+3. Impute those values using column medians.
+4. Separate predictors and the `Outcome` target.
+5. Create a stratified 80/20 train/test split.
+6. Standardize features using a scaler fitted on the training set.
+7. Train Logistic Regression, K-Nearest Neighbors, Decision Tree, and Gaussian Naive Bayes.
+8. Compare accuracy, precision, recall, F1-score, confusion matrix, and classification report.
+9. Plot outcome distribution, feature histograms, boxplots, a correlation view, and a Glucose-versus-BMI scatter plot.
 
-Conduct exploratory data analysis using visualizations
+## Technology stack
 
-Build and compare multiple classification models
+- Python
+- Pandas and NumPy
+- Matplotlib
+- Scikit-learn
 
-Evaluate model performance using standard metrics
+## Dataset
 
-📂 Dataset
+The repository includes `diabetes_preprocessed_sample.csv`. The script reads this file relative to its own location, so no machine-specific Windows path is required.
 
-Dataset Name: Pima Indians Diabetes Dataset
+The project is based on the Pima Indians Diabetes dataset. See the [Kaggle dataset page](https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database) for dataset background and provenance.
 
-Source:
+## Run locally
 
-Kaggle: https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database
+```bash
+git clone https://github.com/SonuKumar-suman09/Predictive-Analytics-Project-Diabetes-Prediction-using-Python.git
+cd Predictive-Analytics-Project-Diabetes-Prediction-using-Python
 
-UCI Machine Learning Repository
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
 
-Features include:
-Glucose, Blood Pressure, BMI, Insulin, Skin Thickness, Age, and Outcome.
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+python "diabetes prediction"
+```
 
-🛠️ Technologies Used
+The script prints the evaluation reports and opens the visualizations using Matplotlib.
 
-Python
+## Repository contents
 
-Pandas
+```text
+├── diabetes prediction
+├── diabetes_preprocessed_sample.csv
+├── requirements.txt
+└── README.md
+```
 
-NumPy
+## Evaluation and interpretation
 
-Matplotlib
+The test set is stratified to preserve the class distribution. Precision, recall, and F1-score are reported alongside accuracy because class-wise performance matters. Results depend on the dataset and split; no performance guarantee is implied.
 
-Scikit-learn
+## Screenshots and demo
 
-⚙️ Data Preprocessing
+No screenshot assets or verified live deployment are currently included. Add genuine output charts under `screenshots/` and link a demo after one is published.
 
-Identified invalid zero values in medical features
+## Author
 
-Replaced invalid values with NaN
-
-Applied median imputation to handle missing data
-
-Performed feature scaling using StandardScaler
-
-Split dataset into training and testing sets
-
-📊 Exploratory Data Analysis (EDA)
-
-The following visualizations were used:
-
-Outcome distribution (Diabetic vs Non-Diabetic)
-
-Histograms for feature distribution
-
-Boxplots for comparative analysis
-
-Correlation heatmap
-
-Scatter plots for feature relationships
-
-🤖 Machine Learning Models
-
-The following classification models were implemented and compared:
-
-Logistic Regression
-
-K-Nearest Neighbors (KNN)
-
-Decision Tree
-
-Gaussian Naive Bayes
-
-📈 Model Evaluation
-
-Models were evaluated using:
-
-Accuracy
-
-Precision
-
-Recall
-
-F1-score
-
-Confusion Matrix
-
-Classification Report
-
-✅ Conclusion
-
-The project demonstrates that predictive analytics and machine learning can effectively be applied to healthcare data for diabetes prediction. The comparison of multiple models highlights their strengths and shows the potential of data-driven approaches for early disease detection.
-
-🔮 Future Scope
-
-Use larger and more diverse healthcare datasets
-
-Apply advanced models such as Random Forest or XGBoost
-
-Perform hyperparameter tuning
-
-Deploy the model as a web or mobile application
-
-Integrate real-time patient data
-
-📚 References
-
-Kaggle – Pima Indians Diabetes Dataset
-
-UCI Machine Learning Repository
-
-Scikit-learn Documentation
-
-Pandas, NumPy, and Matplotlib Documentation
-
-👤 Author
-
-Sonu Kumar Suman
-🔗 GitHub: SonuKumar-suman09
+**Sonu Kumar Suman** · [GitHub](https://github.com/SonuKumar-suman09) · [Portfolio](https://sonu123.vercel.app/)
